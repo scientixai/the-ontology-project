@@ -116,7 +116,7 @@ The OWL artifact in `core/v1/shapes.ttl` is the formal-logic view of Core. Consu
 - **Subclass any Core OWL class** (`acme:Document subClassOf top:Document`).
 - **Add object and datatype properties** whose domain is the consumer's class.
 - **Declare `rdfs:subPropertyOf`** from a consumer property to a Core property (a consumer's `acme:authoredBy` may be a sub-property of `top:signedBy`).
-- **Add disjointness or equivalence axioms** between the consumer's own classes.
+- **Add disjointness or equivalence axioms** between the consumer's own classes. A disjointness axiom holds in every context and at every point in time, and travels into every graph that imports the ontology. The linter warns when a disjointness pair looks like a role or a lifecycle stage. Rules of the form "flag this if it happens" belong in a SHACL shape, not an axiom.
 
 ### A consumer MUST NOT
 
@@ -127,7 +127,8 @@ The OWL artifact in `core/v1/shapes.ttl` is the formal-logic view of Core. Consu
 ### Enforcement
 
 - Namespace governance plus an OWL profile check.
-- The linter validates that consumer OWL files only declare in the consumer's namespace and only refer to the Core namespace via `subClassOf` / `subPropertyOf` / `equivalentClass` / `disjointWith` chains where the Core element is the *upper bound*, not the redefinition target.
+- The linter validates that consumer OWL files only declare in the consumer's namespace and only refer to the Core namespace via `subClassOf` / `subPropertyOf` / `equivalentClass` chains where the Core element is the *upper bound*, not the redefinition target; `disjointWith` toward Core classes is not allowed.
+- The linter emits `TOP-LINT-DJ01` (warning) for role-like and lifecycle-like disjointness pairs between a consumer's own classes. A warning is silenced by annotating the axiom with an `rdfs:comment` that answers the three questions: every context, every point in time, every source.
 
 ## Layer 6 — Knowledge Graph
 
