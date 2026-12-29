@@ -1,0 +1,19 @@
+@prefix top:  <https://top.scientix.ai/v1#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/top-check#> .
+
+ex:signer a top:Person ;
+    top:identifier "urn:example:person:signer"^^xsd:anyURI ;
+    top:observedAt "2026-06-01T12:00:00Z"^^xsd:dateTime ;
+    top:status "active" .
+
+ex:doc-identity a prov:Entity .
+
+ex:doc-signed-v1 a top:Document , top:Versioned ;
+    top:identifier "urn:example:signed:v1"^^xsd:anyURI ;
+    top:observedAt "2026-06-01T12:00:00Z"^^xsd:dateTime ;
+    top:status "signed" ;
+    top:signedBy ex:signer ;
+    top:validFrom "2026-06-01T00:00:00Z"^^xsd:dateTime ;
+    prov:specializationOf ex:doc-identity .

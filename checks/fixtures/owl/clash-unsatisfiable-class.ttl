@@ -1,0 +1,10 @@
+@prefix top:  <https://top.scientix.ai/v1#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:   <https://example.org/top-check#> .
+
+# Deliberate TBox contradiction: a class inheriting from two disjoint classes.
+top:Person owl:disjointWith top:Organization .
+
+ex:PersonOrganization a owl:Class ;
+    rdfs:subClassOf top:Person , top:Organization .
