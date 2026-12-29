@@ -1,0 +1,15 @@
+@prefix top: <https://top.scientix.ai/v1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:  <https://example.org/top-check#> .
+
+ex:signer a top:Person ;
+    top:identifier "urn:example:person:signer"^^xsd:anyURI ;
+    top:observedAt "2026-06-01T12:00:00Z"^^xsd:dateTime ;
+    top:status "active" .
+
+# Carries top:signedBy without bitemporal versioning -> must fail top:SignedMustVersionShape
+ex:doc-signed-unversioned a top:Document ;
+    top:identifier "urn:example:signed:bad"^^xsd:anyURI ;
+    top:observedAt "2026-06-01T12:00:00Z"^^xsd:dateTime ;
+    top:status "signed" ;
+    top:signedBy ex:signer .
